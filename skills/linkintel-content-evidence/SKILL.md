@@ -2,7 +2,7 @@
 name: linkintel-content-evidence
 description: Connect LinkIntel to an MCP-capable AI assistant for grounded drafting from the customer's own stored X post snapshots, X's published ranking weights and optional public X references. Never claim a live X fetch or publication.
 metadata:
-  version: 1.13.0
+  version: 1.13.1
   product: LinkIntel
   homepage: https://www.getlinkintel.com
 ---
@@ -71,8 +71,9 @@ Use `get_owned_performance` only when it appears in the connected server's tool 
 asks about their connected X account. It returns stored owner snapshots with citations and metric
 availability; it never searches X, fetches a timeline, or adds posts to a topic/cohort brief.
 
-If the tools are not available, add the MCP server and let the browser handle sign-in and payment.
-No token is ever typed into this conversation.
+If the tools are not available, add the MCP server and let the browser handle sign-in. A new
+account needs no card: its 3-day free trial starts with the first LinkIntel tool call. No token is
+ever typed into this conversation.
 
 - **Claude Code:** if a `mcp__linkintel__authenticate` tool is available, the server is already
   installed: call it and give the user the sign-in URL it returns. Otherwise install it for every
@@ -81,8 +82,8 @@ No token is ever typed into this conversation.
   server added now is invisible to this session and to `/mcp`, and `claude mcp login` needs an
   interactive terminal, so do not run it. Instead ask the user to type `/exit`, then run
   `claude --continue` to resume this conversation, and say "connect LinkIntel". You then call the
-  authenticate tool and give them the sign-in URL. The browser handles Google sign-in, the
-  $39/month checkout for a new customer, and consent; then the tools appear.
+  authenticate tool and give them the sign-in URL. The browser handles Google sign-in and consent
+  (checkout only when a free trial has already been used); then the tools appear.
 - **Claude.ai or Claude Desktop:** tell the user to open Settings, then Connectors, then Add custom
   connector, and paste `https://www.getlinkintel.com/api/mcp`. The first LinkIntel request shows a
   Connect button that runs the same sign-in.
@@ -94,7 +95,7 @@ No token is ever typed into this conversation.
 
   https://www.getlinkintel.com/agent
 
-  The fallback journey is: create an account and complete checkout, then copy the private MCP
+  The fallback journey is: create an account (no card needed to start), then copy the private MCP
   handoff shown on `/setup` into the assistant.
 
 Whichever path connects the server, call `get_data_status`. If X is not connected, offer the
@@ -322,7 +323,7 @@ that LinkIntel can do so.
 - Transport: HTTP
 - Authentication: OAuth 2.1. A supporting client gets a 401 with a `WWW-Authenticate` header on the
   endpoint, discovers this authorization server, and opens the browser for Google sign-in, checkout
-  when needed, and consent. A client without OAuth support falls back to a bearer token supplied
+  only when a free trial has already been used, and consent. A client without OAuth support falls back to a bearer token supplied
   privately on `/setup`.
 - Scope: the authenticated customer's own X post snapshots once they connect X, X's published ranking weights, and optional public X references they choose; optional LinkedIn analytics for existing customers only
 - Reference import: covered by the subscription; available from the assistant via `find_account_posts` (discovery by handle) and `add_references` (by URL), or from the browser account page
@@ -331,4 +332,4 @@ that LinkIntel can do so.
 - Documentation: https://www.getlinkintel.com/docs/mcp
 - Support: support@getlinkintel.com
 
-END SKILL v1.13.0
+END SKILL v1.13.1
